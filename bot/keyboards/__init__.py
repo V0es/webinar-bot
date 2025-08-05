@@ -1,8 +1,6 @@
-from .client_keyboard import get_client_mainmenu_keyboard
-
 from .user_start_keyboard import get_registered_start_keyboard, get_unregistered_start_keyboard
 
-from .mailing_keyboard import get_mailing_keyboard
+from .mailing_keyboard import get_mailing_recievers_keyboard
 
 from .back_to_mainmenu import get_back_to_main_menu_keyboard
 
@@ -15,3 +13,7 @@ from .yookassa_keyboard import get_yookassa_pay_keyboard
 from .share_contact_keyboard import get_share_contact_keyboard
 
 from .admin_start_keyboard import get_admin_start_keyboard
+
+from .mailing_keyboard import get_mailing_attachment_keyboard
+
+from .attachment_keyboard import get_attachment_keyboard

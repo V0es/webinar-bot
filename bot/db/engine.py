@@ -25,7 +25,7 @@ async def proceed_schemas(metadata: MetaData, engine: AsyncEngine, debug: bool) 
     async with engine.begin() as conn:
         if debug:
             logging.warning('RUNNING IN DEBUG MODE')
-            await conn.run_sync(metadata.drop_all)
+            #await conn.run_sync(metadata.drop_all)
             pass
         await conn.run_sync(metadata.create_all)
     logging.info('Created database')

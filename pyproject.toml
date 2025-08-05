@@ -8,8 +8,10 @@ dependencies = [
     "aiogram>=3.21.0",
     "aioredis>=2.0.1",
     "asyncpg>=0.30.0",
+    "emoji>=2.14.1",
     "python-dotenv>=1.1.1",
     "redis>=6.2.0",
     "requests>=2.32.4",
     "sqlalchemy>=2.0.42",
+    "yookassa>=3.6.0",
 ]

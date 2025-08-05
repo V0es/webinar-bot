@@ -8,7 +8,7 @@ from sqlalchemy.engine import URL
 from dotenv import load_dotenv
 
 
-class Config():
+class Config:
     
     def __init__(self) -> None:
         self.load_env()
@@ -30,6 +30,7 @@ class Config():
         self.redis_username: str = self.get_variable('redis_username')
         self.redis_password: str = self.get_variable('redis_password')
         self.admin_ids: List[int] = json.loads(self.get_variable('admin_ids'))
+        self.yookassa_token: str = self.get_variable('yookassa_token')
 
     @staticmethod
     def load_env():

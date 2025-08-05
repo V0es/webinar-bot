@@ -1,7 +1,7 @@
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 
-def get_mailing_keyboard() -> InlineKeyboardMarkup:
+def get_mailing_recievers_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         inline_keyboard=[
             [
@@ -12,6 +12,21 @@ def get_mailing_keyboard() -> InlineKeyboardMarkup:
             ],
             [
                 InlineKeyboardButton(text='Всем', callback_data='to_all')
+            ],
+            [
+                InlineKeyboardButton(text='Вернуться в главное меню', callback_data='main_menu')
+            ]
+        ]
+    )
+
+def get_mailing_attachment_keyboard() -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(
+        inline_keyboard = [
+            [
+                InlineKeyboardButton(text='✅', callback_data='attach')
+            ],
+            [
+                InlineKeyboardButton(text='❌', callback_data='no_attach')
             ],
             [
                 InlineKeyboardButton(text='Вернуться в главное меню', callback_data='main_menu')

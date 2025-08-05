@@ -18,12 +18,24 @@ from bot.db.engine import session_pool, engine, proceed_schemas
 from bot.db.base import BaseModel
 
 
+logger = logging.getLogger(__name__)
+
 async def main() -> None:
+
+    logging.basicConfig(
+        level=logging.INFO,
+        filename='./bot.log',
+        encoding='utf-8',
+        format='%(asctime)s %(levelname)s %(message)s',
+        datefmt='%d/%m/%Y %H:%M:%S',
+        force=True
+    )
+
     # Get redis instance
     if config.bot_fsm_storage == 'memory':
         # Initialize memory storage
         storage = MemoryStorage()
-        logging.info('Memory storage initialized')
+        logger.info('Memory storage initialized')
     
     elif config.bot_fsm_storage == 'redis':
         redis = Redis(
@@ -34,20 +46,20 @@ async def main() -> None:
         )
         # Initialize redis storage
         storage = RedisStorage(redis=redis)
-        logging.info('Redis storage initialized')
+        logger.info('Redis storage initialized')
     else:
-        logging.critical('FSM storage type is not specified or not supported')
+        logger.critical('FSM storage type is not specified or not supported')
         return
     # Initialize bot and dispatcher
     dp = Dispatcher(storage=storage)
-    logging.info('Dispatcher initialized')
+    logger.info('Dispatcher initialized')
     
     try:
         default = DefaultBotProperties(parse_mode=ParseMode.HTML)
         bot = Bot(token=config.bot_token, default=default)
-        logging.info('Bot initialized')
+        logger.info('Bot initialized')
     except TokenValidationError:
-        logging.critical('Telegram bot token is invalid, unable to start bot')  # log message and return
+        logger.critical('Telegram bot token is invalid, unable to start bot')  # log message and return
         return
 
     await bot.delete_webhook(drop_pending_updates=True)
@@ -61,11 +73,4 @@ async def main() -> None:
 
 
 if __name__ == '__main__':
-    logging.basicConfig(
-        level=logging.INFO,
-        filename='./tg_bot.log',
-        encoding='utf-8',
-        format='%(asctime)s %(levelname)s %(message)s',
-        datefmt='%d/%m/%Y %H:%M:%S')
-
     asyncio.run(main())

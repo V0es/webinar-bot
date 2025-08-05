@@ -74,6 +74,7 @@ async def start_registered_unpaid(event: types.Message | types.CallbackQuery, st
             msg_text,
             reply_markup=kb
         )
+        await event.answer()
 
 
 
